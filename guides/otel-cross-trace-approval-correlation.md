@@ -12,7 +12,7 @@ Assume a worker pauses a run for approval, a web process records the reviewer’
 | --- | --- | --- | --- |
 | Worker pauses | `require_approval`, execution ID `run-42`, tool-call ID `call-17`, trace `trace-A` | A particular call was gated in the worker trace | That a person decided or that execution resumed |
 | Reviewer decides | `allow` or `deny`, same execution and tool-call IDs, trace `trace-B` | A decision was recorded for the correlated call in another trace | That the worker received the decision or ran the call |
-| Worker resumes | `resumed_from.id = approval-9`, execution ID `run-42`, trace `trace-C` | A worker slice reports resuming from the approval | That the tool executed or its result was correct |
+| Worker resumes | Resume marker `approval-9`, execution ID `run-42`, trace `trace-C` | A worker slice reports resuming from the approval | That the tool executed or its result was correct |
 | Tool execution | `execute_tool` with tool-call ID `call-17`, trace `trace-C` | A matching execution span was recorded | That the intended external effect occurred |
 
 The identifiers and records above are synthetic. A real runtime may use a different shape or may not expose a stable identifier across processes.
